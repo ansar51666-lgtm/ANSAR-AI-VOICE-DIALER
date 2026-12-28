@@ -26,8 +26,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: |
-          unzip ANSAR-AI-VOICE-DIALER-Android.zip -d extracted
+        run: unzip ANSAR-AI-VOICE-DIALER-Android.zip -d extracted
+
+      - name: Enable AndroidX
+        working-directory: extracted/ANSAR-AI-VOICE-DIALER-Android
+        run: echo "android.useAndroidX=true" > gradle.properties
 
       - name: Build APK
         working-directory: extracted/ANSAR-AI-VOICE-DIALER-Android
