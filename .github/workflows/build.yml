@@ -1,8 +1,10 @@
+
 name: Build ANSAR AI Voice Dialer APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -13,27 +15,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract Android project
-        run: unzip -q ANSAR-AI-VOICE-DIALER-Android.zip -d extracted
+      - name: Extract Android Project
+        run: |
+          unzip -q ANSAR-AI-VOICE-DIALER-Android.zip -d extracted
 
-      - name: Configure AndroidX and memory
+      - name: Configure AndroidX
         working-directory: extracted/ANSAR-AI-VOICE-DIALER-Android
         run: |
-          echo "android.useAndroidX=true" > gradle.properties
-          echo "org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g" >> gradle.properties
-          echo "org.gradle.workers.max=1" >> gradle.properties
-          echo "org.gradle.parallel=false" >> gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
+          echo "android.enableJetifier=true" >> gradle.properties
 
       - name: Build APK
         working-directory: extracted/ANSAR-AI-VOICE-DIALER-Android
