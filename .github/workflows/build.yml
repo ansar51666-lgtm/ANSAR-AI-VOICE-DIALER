@@ -1,4 +1,3 @@
-
 name: Build ANSAR AI Voice Dialer APK
 
 on:
@@ -26,11 +25,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip ANSAR-AI-VOICE-DIALER-Android.zip -d extracted
+        run: unzip -q ANSAR-AI-VOICE-DIALER-Android.zip -d extracted
 
-      - name: Enable AndroidX
+      - name: Configure AndroidX and memory
         working-directory: extracted/ANSAR-AI-VOICE-DIALER-Android
-        run: echo "android.useAndroidX=true" > gradle.properties
+        run: |
+          echo "android.useAndroidX=true" > gradle.properties
+          echo "org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g" >> gradle.properties
+          echo "org.gradle.workers.max=1" >> gradle.properties
+          echo "org.gradle.parallel=false" >> gradle.properties
 
       - name: Build APK
         working-directory: extracted/ANSAR-AI-VOICE-DIALER-Android
@@ -41,3 +44,4 @@ jobs:
         with:
           name: ANSAR-AI-VOICE-DIALER-APK
           path: extracted/ANSAR-AI-VOICE-DIALER-Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
